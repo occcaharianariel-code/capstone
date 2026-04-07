@@ -1,0 +1,64 @@
+/**
+     * Store a newly created resource in storage.
+     */
+
+// public function store(Request $request)
+// {
+//      // 1️⃣ Create or get product
+//         $product = Product::firstOrCreate([
+//             'product_name' => $request->product_name
+//         ]);
+
+//         // 2️⃣ Validate variant data
+//         $validator = Validator::make($request->all(), [
+//             'description' => [
+//                 'required',
+//                 'string',
+//                 Rule::unique('variants')->where(function ($query) use ($product) {
+//                     return $query->where('product_id', $product->id);
+//                 }),
+//             ],
+//             'reorder_level' => 'required|numeric',
+//             'cost_price' => 'required|numeric',
+//             'selling_price' => 'required|numeric',
+//         ]);
+
+//         if ($validator->fails()) {
+//             //  return back()->withErrors($validator)->withInput();
+//             return response()->json([
+//                 'message' => 'Validation failed',
+//                 'errors' => $validator->errors()
+//             ], 422);
+//         }
+
+//         // 3️⃣ Create variant
+//        $inventory = Inventory::firstOrCreate(
+//             ['variant_id' => $variant->id],
+//             [
+//                 'main_branch' => 0,
+//                 'lbb_branch' => 0,
+//                 'elsal_branch' => 0,
+//                 'total_items_added_on_inventory' => 0,
+//                 'total_items_sold' => 0,
+//                 'total_stocks_on_inventory' => 0,
+//             ]
+//         );
+
+//         $inventory = Inventory::create([
+//             'variant_id' => $variant->id,
+//             'main_branch' => 0,
+//             'lbb_branch' => 0,
+//             'elsal_branch' => 0,
+//             'total_items_added_on_inventory' => 0,
+//             'total_items_sold' => 0,
+//             'total_stocks_on_inventory' => 0,
+//         ]);
+
+//         // 4️⃣ Return success response with 201 Created
+//         return response()->json([
+//             'message' => 'Product and variant created successfully',
+//             'data' => $variant->load('product')
+//         ], 201);
+//         // return redirect()->route('variants.index')->with('success', 'Product and variant created successfully');
+    
+//     }

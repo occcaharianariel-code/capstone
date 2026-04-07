@@ -1,0 +1,12 @@
+ //     $table->id();
+        //     $table->foreignId('variant_id')
+        //         ->constrained('variants')
+        //         ->cascadeOnDelete();
+        //     // $table->unsignedInteger('main_branch');
+        //     // $table->unsignedInteger('lbb_branch');
+        //     // $table->unsignedInteger('elsal_branch');
+        //     $table->enum('branch', ['main_branch', 'lbb_branch', 'elsal_branch']);
+        //     $table->unsignedInteger('total_items_added_on_inventory');
+        //     $table->unsignedInteger('total_items_sold');
+        //     $table->unsignedInteger('total_stocks_on_inventory');
+        //     $table->timestamps();

@@ -1,0 +1,24 @@
+//         $product = Product::firstOrCreate([
+    //         'product_name' => $row['product_name']
+    //     ]);
+    //      return new Variant([
+    //         'product_id' => $product->id,
+    //         'description' => $row['description'],
+    //         'cost_price' => $row['cost_price'],
+    //         'selling_price' => $row['selling_price'],
+    //          'profit' => ($row['selling_price'] ?? 0) - ($row['cost_price'] ?? 0),
+    //         'reorder_level' => $row['reorder_level'],
+    //     ]);
+
+    
+    // }
+    //  public function rules(): array
+    // {
+    //     return [
+    //         'product_name'   => 'required|string',
+    //         'description'    => 'required|string',
+    //         'cost_price'     => 'required|numeric',
+    //         'selling_price'  => 'required|numeric',
+    //         'reorder_level'  => 'required|integer',
+    //     ];
+     
