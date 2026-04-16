@@ -18,9 +18,8 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', ['secretary', 'admin', 'owner']);
-            $table->enum('branch', ['main', 'lbb', 'elsal']);
-            $table->enum('status', ['active', 'inactive']);
-            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('cascade');
+            $table->enum('branch', ['main', 'lbb', 'elsal'])->nullable();
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->rememberToken();
             $table->timestamps();
         });

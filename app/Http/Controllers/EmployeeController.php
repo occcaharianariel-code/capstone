@@ -30,43 +30,27 @@ class EmployeeController extends Controller
      */
     public function store(Request $request)
     {
-        //Check kung existing na ba ang employee
-        $existingEmployee = Employee::where('first_name', $request->first_name)
-            ->where('last_name', $request->last_name)
-            ->where('middle_name', $request->middle_name)
-            ->first();
-
-        if ($existingEmployee) {
-            return response()->json([
-                'message' => 'Employee already exists'
-            ], 409);
-        }
         $request->validate([
-            'last_name' => 'required|string|min:2|max:50',
-            'first_name' => 'required|string|min:3|max:50',
-            'middle_name' => 'nullable|string|max:50',
-
-            'salary_rate' => 'required|numeric|min:0',
+            'first_name' => 'required|string|max:20',
+            'middle_name' => 'nullable|string|max:20',
+            'last_name' => 'required|string|max:20',
             'hire_date' => 'required|date',
-
-            'sss_number' => 'nullable|string|max:20',
-            'pag_ibig_number' => 'nullable|string|max:20',
-
             'position' => 'required|string|max:20',
             'branch' => 'required|string|max:20',
-            'user_id' => 'required|exists:users,id',
+            'hire_date' => 'required|date',
+            'employee_identification' => 'required|string|max:50|unique:employees,employee_identification'
         ]);
         $employee = Employee::create([
             'last_name' => $request->last_name,
             'first_name' => $request->first_name,
             'middle_name' => $request->middle_name,
-            'salary_rate' => $request->salary_rate,
+            'position' => $request->position,
+            'branch' => $request->branch,
             'hire_date' => $request->hire_date,
             'sss_number' => $request->sss_number,
             'pag_ibig_number' => $request->pag_ibig_number,
-            'position' => $request->position,
-            'branch' => $request->branch,
-            'user_id' => $request->user_id
+            'employee_identification' => $request->employee_identification,
+            'status' => 'active'
         ]);
         return response()->json($employee);
     }

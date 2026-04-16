@@ -11,16 +11,15 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    public function add_secretary(Request $request)
+    public function add_user(Request $request)
     {
         
         $validator = Validator::make($request->all(), [
             'username' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6', // recommended to use confirmed if you have password_confirmation
-            // 'role' => 'required|string|in:admin,secretary,owner', // adjust allowed roles
-            'branch' => 'required|string|in:main,lbb,elsal',
-            'user_id' => 'required|exists:users,id',
+            'role' => 'required|string|in:secretary,owner',
+            'branch' => 'nullable|string|in:main,lbb,elsal'  
         ]);
 
         if ($validator->fails()) {
@@ -29,19 +28,53 @@ class AuthController extends Controller
             'errors' => $validator->errors()], 422);
         }
 
-        $secretary = User::create([
+        $user = User::create([
             'username' => $request->username,
             'email' => $request->email,
             'branch' => $request->branch,
             'password' => Hash::make($request->password),
-            'role' => 'secretary',
-            'user_id' => $request->user_id
+            'role' => $request->role
         ]);
 
-        $token = $secretary->createToken('auth_token')->plainTextToken;
+        $token = $user->createToken('auth_token')->plainTextToken;
+        return response()->json([
+            'message' => 'User created successfully',
+            'user'    => $user,
+            'token'   => $token,
+            'status'  => 'success',
+            'token_type' => 'Bearer'   
+        ], 201);
+    }
+
+    public function admin_register(Request $request)
+    {
+        
+        $validator = Validator::make($request->all(), [
+            'username' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:6|confirmed', // recommended to use confirmed if you have password_confirmation
+            'role' => 'admin', // adjust allowed roles
+            'branch' => 'main'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+            'status' => 'error',  
+            'errors' => $validator->errors()], 422);
+        }
+
+        $admin = User::create([
+            'username' => $request->username,
+            'email' => $request->email,
+            'branch' => 'main',
+            'password' => Hash::make($request->password),
+            'role' => 'admin'
+        ]);
+
+        $token = $admin->createToken('auth_token')->plainTextToken;
         return response()->json([
             'message' => 'Secretary created successfully',
-            'user'    => $secretary,
+            'user'    => $admin,
             'token'   => $token,
             'status'  => 'success',
             'token_type' => 'Bearer'   

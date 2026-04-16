@@ -26,7 +26,7 @@ class User extends Authenticatable
         'role',
         'branch',
         'status',
-        'user_id'
+        'remember_token'
 
     ];
 
@@ -67,13 +67,4 @@ class User extends Authenticatable
         {
             return $this->hasMany(Loans::class);
         }
-    public function parentUser()
-        {
-            return $this->belongsTo(User::class, 'user_id');
-        }
-
-    public function childUsers()
-        {
-            return $this->hasMany(User::class, 'user_id');
-        }
-        }
+    }

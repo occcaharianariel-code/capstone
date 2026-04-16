@@ -6,26 +6,24 @@ use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Model
 {
-    protected $fillable = [
+    protected $fillable = [ 
+    'employee_identification',
     'first_name', 
-    'middle_name', 
-    'last_name', 
-    'salary_rate', 
-    'sss_number', 
-    'pag_ibig_number', 
+    'middle_name',
+    'last_name',
     'position',
     'branch',
-     'hire_date',
-     'user_id'
+    'hire_date',
+    'status'
     ];
     
-public function user()
+public function employee_detail()
     {
-        return $this->belongsTo(User::class);
+        return $this->hasOne(EmployeeDetail::class);
     }
-    public function loans()
+public function salary_loans()
     {
-        return $this->hasMany(Loan::class);
+        return $this->hasMany(SalaryLoan::class);
     }
     
 }

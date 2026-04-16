@@ -13,18 +13,14 @@ return new class extends Migration
     {
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
-            $table->string('first_name');
+            $table->string('employee_identification')->unique();
+           $table->string('first_name');
             $table->string('middle_name')->nullable();
             $table->string('last_name');
-            $table->decimal('salary_rate', 10, 2);
-            $table->string('sss_number')->nullable();
-            $table->string('pag_ibig_number')->nullable();
             $table->enum('position', ['installer', 'secretary', 'driver']);
             $table->enum('branch', ['main', 'lbb', 'elsal']);
             $table->date('hire_date');
-                $table->foreignId('user_id')
-                    ->constrained('users')
-                    ->cascadeOnDelete();
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
     }

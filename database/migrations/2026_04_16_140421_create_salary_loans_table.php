@@ -11,22 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('loans', function (Blueprint $table) {
+        Schema::create('salary_loans', function (Blueprint $table) {
             $table->id();
             $table->foreignId('employee_id')
                 ->constrained('employees')
                 ->cascadeOnDelete();
-                
-            $table->decimal('amount', 10, 2);
-            $table->enum('loan_type', ['sss', 'pag-ibig']);
+             $table->decimal('amount', 10, 2);
+            $table->decimal('balance', 10, 2);
             $table->decimal('monthly_payment', 10, 2);
+            $table->enum('loan_type', ['sss', 'pag-ibig']);
             $table->decimal('term', 10, 2);
             $table->decimal('remaining_term', 10, 2);
-            $table->decimal('balance', 10, 2);          
-            $table->enum('status', ['unpaid', 'paid'])->default('unpaid');
-            $table->foreignId('user_id')
-                    ->constrained('users')
-                    ->cascadeOnDelete();
+            $table->enum('status', ['unpaid', 'paid'])->default('unpaid');            
             $table->timestamps();
         });
     }
@@ -36,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('loans');
+        Schema::dropIfExists('salary_loans');
     }
 };
